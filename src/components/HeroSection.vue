@@ -141,34 +141,43 @@
 
         </div>
 
-        <!-- Right Column: Institutional Trading Terminal HUD + Portrait Fusion (5 cols) -->
+        <!-- Right Column: Institutional Trading Terminal HUD + Bereket Yared Official Photo (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
           
           <!-- Live Interactive Trading Terminal Widget -->
           <TraderTerminalWidget />
 
-          <!-- Trader Executive Portrait Card with GFT Verification Stamp -->
+          <!-- Trader Executive Portrait Card with Bereket Yared's Genuine Photo -->
           <div class="p-4 rounded-2xl bg-[#121212] border border-[#222222] shadow-xl flex items-center gap-4 relative overflow-hidden group">
             
-            <!-- Mini Portrait Thumbnail with Gold Border -->
-            <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden shrink-0 border-2 border-gold/40 shadow-md">
+            <!-- Real Photo Thumbnail with Gold Glowing Border & Photo Selector -->
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden shrink-0 border-2 border-gold/50 shadow-gold-sm bg-black">
               <img 
-                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=300&q=80" 
-                alt="Bereket Yared" 
-                class="w-full h-full object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-500"
+                :src="selectedHeroPhoto" 
+                alt="Bereket Yared — Professional Forex Trader" 
+                class="w-full h-full object-cover object-top filter contrast-105 group-hover:scale-105 transition-transform duration-500"
               />
               <div class="absolute bottom-0 left-0 right-0 h-1 bg-gold"></div>
+
+              <!-- Quick Photo Switcher Toggle Button -->
+              <button 
+                @click="togglePhoto"
+                title="Switch Photo"
+                class="absolute top-1 right-1 p-1 rounded-md bg-black/80 text-[9px] text-gold hover:text-white border border-gold/40 transition-colors"
+              >
+                ⟳
+              </button>
             </div>
 
             <!-- Identity & Verified GFT Status -->
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <h3 class="text-sm sm:text-base font-serif font-bold text-white">Bereket Yared</h3>
+                <h3 class="text-base sm:text-lg font-serif font-bold text-white">Bereket Yared</h3>
                 <span class="text-[9px] font-mono px-2 py-0.5 rounded bg-gold/10 border border-gold/30 text-gold font-bold">
                   PRO TRADER
                 </span>
               </div>
-              <p class="text-[11px] font-mono text-zinc-400">
+              <p class="text-[11px] font-mono text-zinc-300">
                 GOAT Funded Trader: 25K & 10K Passed + Payouts
               </p>
               <div class="flex items-center gap-3 pt-0.5 text-[10px] font-mono text-trading-green">
@@ -176,7 +185,7 @@
                   <ShieldCheck :size="12" /> Verified Payouts
                 </span>
                 <span class="text-zinc-600">•</span>
-                <span class="text-zinc-400">Prime ECN Execution</span>
+                <span class="text-zinc-400">Institutional Order Flow</span>
               </div>
             </div>
 
@@ -219,6 +228,13 @@ import RiskCalculatorModal from './RiskCalculatorModal.vue';
 import { Compass, ArrowRight, Calculator, ShieldCheck } from 'lucide-vue-next';
 
 const isCalculatorOpen = ref(false);
+const selectedHeroPhoto = ref('/images/bereket-portrait.jpg');
+
+const togglePhoto = () => {
+  selectedHeroPhoto.value = selectedHeroPhoto.value === '/images/bereket-portrait.jpg'
+    ? '/images/bereket-lifestyle.jpg'
+    : '/images/bereket-portrait.jpg';
+};
 
 const scrollTo = (selector) => {
   const el = document.querySelector(selector);

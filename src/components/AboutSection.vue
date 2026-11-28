@@ -25,19 +25,52 @@
       <!-- Main Two-Column Layout -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         
-        <!-- Left Column: Visual Portrait & Key Cards (5 cols) -->
+        <!-- Left Column: Bereket Yared Authentic Photos & Key Cards (5 cols) -->
         <div class="lg:col-span-5 space-y-6">
           <div class="relative rounded-2xl overflow-hidden border border-gold/30 shadow-2xl bg-[#141414] group">
             
-            <!-- High-Quality Image -->
-            <div class="aspect-[4/5] w-full overflow-hidden relative">
-              <img 
-                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=85" 
-                alt="Bereket Yared analyzing financial markets" 
-                class="w-full h-full object-cover object-center filter contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
-                loading="lazy"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0C] via-transparent to-black/20"></div>
+            <!-- Real Photo Presentation with Transition -->
+            <div class="aspect-[4/5] w-full overflow-hidden relative bg-black">
+              <transition 
+                mode="out-in"
+                enter-active-class="transition duration-300 ease-out"
+                enter-from-class="opacity-0 scale-98"
+                enter-to-class="opacity-100 scale-100"
+                leave-active-class="transition duration-200 ease-in"
+                leave-from-class="opacity-100 scale-100"
+                leave-to-class="opacity-0 scale-98"
+              >
+                <img 
+                  :key="currentPhotoIndex"
+                  :src="photos[currentPhotoIndex].src" 
+                  :alt="photos[currentPhotoIndex].label" 
+                  class="w-full h-full object-cover object-top filter contrast-105 group-hover:scale-105 transition-transform duration-700 ease-out"
+                  loading="lazy"
+                />
+              </transition>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0C] via-transparent to-black/20 pointer-events-none"></div>
+
+              <!-- Photo Switcher Interactive Pill -->
+              <div class="absolute top-4 left-4 z-20 flex items-center gap-1.5 p-1 rounded-xl bg-black/80 backdrop-blur-md border border-gold/40">
+                <button 
+                  v-for="(photo, pIdx) in photos" 
+                  :key="photo.id"
+                  @click="currentPhotoIndex = pIdx"
+                  :class="[
+                    'px-2.5 py-1 rounded-lg text-[10px] font-mono transition-all',
+                    currentPhotoIndex === pIdx 
+                      ? 'bg-gold text-black font-bold shadow-sm' 
+                      : 'text-zinc-400 hover:text-white'
+                  ]"
+                >
+                  {{ photo.tag }}
+                </button>
+              </div>
+
+              <!-- Monogram badge -->
+              <div class="absolute top-4 right-4 px-3 py-1 rounded bg-black/80 backdrop-blur-md border border-gold/40 text-gold text-xs font-serif font-bold">
+                BEREKET YARED
+              </div>
 
               <!-- Quote overlay on image -->
               <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-[#0F0F0F]/90 backdrop-blur-md border border-[#2A2A2A]">
@@ -45,15 +78,11 @@
                   "Understanding the markets is an art. Mastering discipline is the strategy."
                 </p>
                 <span class="block mt-1 text-[10px] font-mono uppercase text-gold tracking-wider">
-                  — Bereket Yared
+                  — Bereket Yared • Professional Forex Trader
                 </span>
               </div>
             </div>
 
-            <!-- Monogram badge -->
-            <div class="absolute top-4 right-4 px-3 py-1 rounded bg-black/70 backdrop-blur-md border border-gold/40 text-gold text-xs font-serif font-bold">
-              BY TRADING DESK
-            </div>
           </div>
 
           <!-- Bottom Micro Highlight -->
@@ -67,8 +96,8 @@
                 <p class="text-[11px] text-zinc-400">Strict adherence to written trade plans</p>
               </div>
             </div>
-            <span class="text-xs font-mono font-bold text-trading-green bg-trading-green-bg px-2.5 py-1 rounded">
-              VERIFIED
+            <span class="text-xs font-mono font-bold text-trading-green bg-trading-green-bg px-2.5 py-1 rounded border border-trading-green/20">
+              GFT VERIFIED
             </span>
           </div>
         </div>
@@ -162,7 +191,25 @@
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import { Sparkles, TrendingUp, Globe, ShieldCheck, CheckCircle } from 'lucide-vue-next';
+
+const currentPhotoIndex = ref(0);
+
+const photos = [
+  {
+    id: 'portrait',
+    tag: 'Portrait',
+    label: 'Bereket Yared Portrait',
+    src: '/images/bereket-portrait.jpg'
+  },
+  {
+    id: 'lifestyle',
+    tag: 'Discipline',
+    label: 'Bereket Yared Physical Discipline',
+    src: '/images/bereket-lifestyle.jpg'
+  }
+];
 
 const pillars = [
   { title: "Statistical Edge", desc: "Backtested data models with over 2,000 recorded execution logs." },

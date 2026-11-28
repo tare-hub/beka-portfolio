@@ -8,6 +8,11 @@ export const traderData = {
   tagline: "Trade With Precision. Think Beyond The Market.",
   supportingStatement: "Understanding the markets is an art. Mastering discipline is the strategy.",
   
+  images: {
+    portrait: "/images/bereket-portrait.jpg",
+    lifestyle: "/images/bereket-lifestyle.jpg"
+  },
+
   hero: {
     badge: "INDEPENDENT FOREX TRADER | 5+ YEARS EXPERIENCE",
     headlinePart1: "MASTERING THE",
